@@ -64,11 +64,11 @@ plt.plot(data_ary[4]['DMM #1'],pct_ary[4])
 
 plt.show()
 
-print('80w  cap: ', cap_ary[0][-1])
-print('200w cap: ', cap_ary[1][-1])
-print('400w cap: ', cap_ary[2][-1])
-print('600w cap: ', cap_ary[3][-1])
-print('800w cap: ', cap_ary[4][-1])
+print('80w  cap: ', cap_ary[0][-1], 'batt ratio: ',(data_ary[0]['ORMS Voltage'][5] * data_ary[0]['ORMS Current'][5])/ (data_ary[0]['DMM #1'][5]*(data_ary[0]['DMM #2'][5]*2)))
+print('200w cap: ', cap_ary[1][-1], 'batt ratio: ',(data_ary[1]['ORMS Voltage'][5] * data_ary[1]['ORMS Current'][5])/ (data_ary[1]['DMM #1'][5]*(data_ary[1]['DMM #2'][5]*2)))
+print('400w cap: ', cap_ary[2][-1], 'batt ratio: ',(data_ary[2]['ORMS Voltage'][5] * data_ary[2]['ORMS Current'][5])/ (data_ary[2]['DMM #1'][5]*(data_ary[2]['DMM #2'][5]*2)))
+print('600w cap: ', cap_ary[3][-1], 'batt ratio: ',(data_ary[3]['ORMS Voltage'][5] * data_ary[3]['ORMS Current'][5])/ (data_ary[3]['DMM #1'][5]*(data_ary[3]['DMM #2'][5]*2)))
+print('800w cap: ', cap_ary[4][-1], 'batt ratio: ',(data_ary[4]['ORMS Voltage'][5] * data_ary[4]['ORMS Current'][5])/ (data_ary[4]['DMM #1'][5]*(data_ary[4]['DMM #2'][5]*2)))
 
 
 # plt.plot([80,200,400,600,800], [cap_ary[0][-1],cap_ary[1][-1],cap_ary[2][-1],cap_ary[3][-1],cap_ary[4][-1]])
