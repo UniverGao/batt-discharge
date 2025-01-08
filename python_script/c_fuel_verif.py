@@ -1,6 +1,9 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
+org_dat_dir = '/org_data/full_discharge_1k/'
+aim_dat_dir = '/data_buf/full_discharge_1k/'
+
 def __calCFuel(delta_bat, sv, k):
     cFuel = ((delta_bat - sv) / k) ** 2
     return cFuel
