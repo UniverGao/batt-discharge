@@ -7,9 +7,9 @@ base_dir = os.path.abspath(__file__)
 base_dir = os.path.dirname(base_dir)
 base_dir = os.path.abspath(base_dir+'/../..')
 
-pd_dat = pd.read_csv(base_dir+'/org_data/from_vofa/vofa_discharge_test_200w.csv')
-pd_ref_dat = pd.read_csv(base_dir+'/org_data/from_vofa/ava_engy_list_200w.csv')
-pd_old_dat = pd.read_csv(base_dir +'/data_buf/full_discharge_1k/discharge_200w.csv')
+pd_dat = pd.read_csv(base_dir+'/org_data/full_discharge_1k/from_vofa/vofa_discharge_test_200w.csv')
+pd_ref_dat = pd.read_csv(base_dir+'/org_data/full_discharge_1k/from_vofa/ava_engy_list_200w.csv')
+pd_old_dat = pd.read_csv(base_dir +'/data_buf/full_discharge_1k/from_bench/discharge_200w.csv')
 
 i0_dat = np.array(pd_dat['I0'])[29350:66600]
 i1_dat = np.array(pd_dat['I1'])[29350:66600]

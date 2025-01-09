@@ -5,7 +5,7 @@ import os
 
 dat_file_name = 'jscope-sample-charge.csv'
 
-dat_dir = '/org_data/from_sheet/'
+dat_dir = '/org_data/from_sheet/from_vofa/'
 diff_gap = 180
 
 base_dir = os.path.abspath(__file__)
