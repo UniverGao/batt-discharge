@@ -5,7 +5,7 @@ import pandas as pd
 
 dat_file_name = 'charging_from_80w_0per_to_100.DAT'
 
-dat_dir = '/org_data/full_discharge_1k/'
+dat_dir = '/org_data/full_discharge_1k/from_bench/'
 
 jscope_file_name = 'jscope-sample-charge.csv'
 jscope_data_dir = '/org_data/from_sheet/'

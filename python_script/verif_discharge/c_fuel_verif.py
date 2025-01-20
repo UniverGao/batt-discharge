@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import os
 import pandas as pd
 
-org_dat_dir = '/org_data/full_discharge_1k/'
+org_dat_dir = '/org_data/full_discharge_1k/from_bench/'
 
 base_dir = os.path.abspath(__file__)
 
@@ -12,7 +12,9 @@ base_dir = os.path.abspath(base_dir+'/../..')
 print(base_dir)
 
 pd_dat_1231 = pd.read_table(base_dir + org_dat_dir + 'discharge_200w_1231_1512.DAT', header=3)
+pd_dat_0109 = pd.read_table(base_dir + org_dat_dir + 'discharge_200w_0109_1008.DAT', header=3)
 pd_dat_org = pd.read_table(base_dir + org_dat_dir + 'discharge_200w.DAT', header=3)
+pd_dat_vofa_0109 = pd.read_csv(base_dir + '/data_buf/full_discharge_1k/from_vofa/vofa_discharge_fuel_test_200w.csv')
 
 dat_sel = pd_dat_1231
 
@@ -20,6 +22,8 @@ batt_volt = np.array(dat_sel['DMM #1'])
 time = np.array(dat_sel['Time'])
 power = np.array(dat_sel['OReal Power'])
 power = np.mean(power)
+
+volt_0109 = np.array(pd_dat_vofa_0109['bat_volt'])
 
 def __calVCutoff(pwr_pct, cutoff_zeropct, cutoff_m):
     v_cutoff = cutoff_zeropct - cutoff_m * pwr_pct
