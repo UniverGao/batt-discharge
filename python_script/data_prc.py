@@ -38,11 +38,11 @@ def cal_pct(pd_dat):
     pct_ary = 100 - pd_dat['Time'] / pd_dat['Time'].max() * 100
     return pct_ary
 
-data_ary = [pd.read_csv(dat_dir + 'discharge_80w.csv'),
-            pd.read_csv(dat_dir + 'discharge_200w.csv'),
-            pd.read_csv(dat_dir + 'discharge_400w.csv'),
-            pd.read_csv(dat_dir + 'discharge_600w.csv'),
-            pd.read_csv(dat_dir + 'discharge_800w.csv')]
+data_ary = [pd.read_csv(dat_dir + dat_file_name[0]),
+            pd.read_csv(dat_dir + dat_file_name[1]),
+            pd.read_csv(dat_dir + dat_file_name[2]),
+            pd.read_csv(dat_dir + dat_file_name[3]),
+            pd.read_csv(dat_dir + dat_file_name[4])]
 
 cap_ary = [get_batt_cap(data_ary[0]),
               get_batt_cap(data_ary[1]),
