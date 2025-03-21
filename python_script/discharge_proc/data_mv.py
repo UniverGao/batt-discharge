@@ -12,30 +12,30 @@ import numpy as np
 # aim_dat_dir = '/data_buf/full_discharge_1k/from_bench/'
 
 # for 1k new batt
-# dat_file_name = ['discharge_80w_0117_1405.DAT', 'discharge_200w_0121_1422.DAT', 'discharge_400w_0119_1139.DAT', 'discharge_600w_0120_1004.DAT', 'discharge_800w_0120_1434.DAT']
-# aim_file_name = ['discharge_80w.csv', 'discharge_200w.csv', 'discharge_400w.csv', 'discharge_600w.csv', 'discharge_800w.csv']
-# xls_file_name = 'kunlun_1k_discharge_LP12.xlsx'
-# xls_sheet_name = ['Run-Time Test 1','Run-Time Test 2', 'Run-Time Test 3','Run-Time Test 4','Run-Time Test 5']
-
-# org_dat_dir = '/org_data/full_discharge_1k_new_batt/from_bench/'
-# aim_dat_dir = '/data_buf/full_discharge_1k_new_batt/from_bench/'
-
-#for 2k
-dat_file_name = ['discharge_160w_0313_1025.DAT', 'discharge_400w_0314_0925.DAT', 'discharge_800w_0314_1628.DAT', 'discharge_1200w_0317_1647.DAT', 'discharge_1600w_0318_0938.DAT']
-aim_file_name = ['discharge_160w.csv', 'discharge_400w.csv', 'discharge_800w.csv', 'discharge_1200w.csv', 'discharge_1600w.csv']
-xls_file_name = 'kunlun_2k_discharge_LP12.xlsx'
+dat_file_name = ['discharge_80w_0117_1405.DAT', 'discharge_200w_0121_1422.DAT', 'discharge_400w_0119_1139.DAT', 'discharge_600w_0120_1004.DAT', 'discharge_800w_0120_1434.DAT']
+aim_file_name = ['discharge_80w.csv', 'discharge_200w.csv', 'discharge_400w.csv', 'discharge_600w.csv', 'discharge_800w.csv']
+xls_file_name = 'kunlun_1k_discharge_LP12.xlsx'
 xls_sheet_name = ['Run-Time Test 1','Run-Time Test 2', 'Run-Time Test 3','Run-Time Test 4','Run-Time Test 5']
 
-org_dat_dir = '/org_data/full_discharge_2k/from_bench/'
-aim_dat_dir = '/data_buf/full_discharge_2k/from_bench/'
+org_dat_dir = '/org_data/full_discharge_1k_new_batt/from_bench/'
+aim_dat_dir = '/data_buf/full_discharge_1k_new_batt/from_bench/'
 
-# cutoff_0pct = 21.6
-# # cutoff_0pct = 22.2
-# cutoff_100pct = 18.0
+#for 2k
+# dat_file_name = ['discharge_160w_0313_1025.DAT', 'discharge_400w_0314_0925.DAT', 'discharge_800w_0314_1628.DAT', 'discharge_1200w_0317_1647.DAT', 'discharge_1600w_0318_0938.DAT']
+# aim_file_name = ['discharge_160w.csv', 'discharge_400w.csv', 'discharge_800w.csv', 'discharge_1200w.csv', 'discharge_1600w.csv']
+# xls_file_name = 'kunlun_2k_discharge_LP12.xlsx'
+# xls_sheet_name = ['Run-Time Test 1','Run-Time Test 2', 'Run-Time Test 3','Run-Time Test 4','Run-Time Test 5']
 
-cutoff_0pct = 33.0
+# org_dat_dir = '/org_data/full_discharge_2k/from_bench/'
+# aim_dat_dir = '/data_buf/full_discharge_2k/from_bench/'
+
+cutoff_0pct = 22.0
 # cutoff_0pct = 22.2
-cutoff_100pct = 28.5
+cutoff_100pct = 18.5
+
+# cutoff_0pct = 33.0
+# # cutoff_0pct = 22.2
+# cutoff_100pct = 29.5
 
 pct_ary = np.array([10,25,50,75,100])
 
@@ -82,10 +82,10 @@ for num in np.arange(0,5):
     table = table[startline_num:endline_num]
 
     # add column to frame
-    excel_frame['Time'] = table['Time']
-    excel_frame['Voltage'] = table['DMM #1']
+    excel_frame['Time'] = table['Time'].astype(np.float64)
+    excel_frame['Voltage'] = table['DMM #1'].astype(np.float64)
     # excel_frame['power'] = table['ORMS Voltage'] * table['ORMS Current']
-    excel_frame['power'] = table['OReal Power']
+    excel_frame['power'] = table['OReal Power'].astype(np.float64)
 
     excel_frame['capacity'] = 100 * (table['Time'].max() - table['Time']) / table['Time'].max()
     

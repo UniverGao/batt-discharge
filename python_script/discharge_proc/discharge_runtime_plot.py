@@ -3,9 +3,14 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 
+# 1k new batt data
 file_name = ['discharge_80w.csv', 'discharge_200w.csv', 'discharge_400w.csv', 'discharge_600w.csv', 'discharge_800w.csv']
 
 dir_name = '/data_buf/full_discharge_1k_new_batt/from_bench/'
+
+# 2k data
+# file_name = ['discharge_160w.csv', 'discharge_400w.csv', 'discharge_800w.csv', 'discharge_1200w.csv', 'discharge_1600w.csv']
+# dir_name = '/data_buf/full_discharge_2k/from_bench/'
 
 base_dir = os.path.abspath(__file__)
 base_dir = os.path.dirname(base_dir)
